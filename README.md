@@ -21,7 +21,11 @@ The model included in this repository is pretrained on Open Images V7; it has
 | Browser model | ONNX, 640 × 640 input |
 | Inference runtime | ONNX Runtime Web; WebGPU when available, otherwise WASM |
 | App architecture | Static HTML, CSS, and JavaScript; no application server |
-| Current model status | Pretrained; no project-specific fine-tuning or accuracy benchmark |
+| Current model status | Pretrained; not fine-tuned; validation subset results below |
+
+### Detection architecture
+
+![Diagram of the browser object-detection pipeline](assets/ai-detection-pipeline.svg)
 
 ## What the project does
 
@@ -97,8 +101,37 @@ camera conditions or a user-provided dataset.
 Detection quality depends on lighting, object size, occlusion, camera quality,
 and the model's training data. The confidence slider controls which predictions
 are displayed; changing it does not improve the model's underlying accuracy.
-No project-specific validation set, mAP score, or accuracy benchmark is
-currently provided.
+
+### Open Images V7 validation snapshot
+
+The bundled ONNX model was evaluated on a small, labeled subset of the
+Open Images V7 **validation** split. Up to 100 images were requested for each
+target class (sampling seed 42); overlapping samples were merged, giving
+324 unique images and 1,194 labeled target boxes. The detector was evaluated at
+640 × 640 with class-aware NMS at IoU 0.45, using Ultralytics 8.4.220 and
+ONNX Runtime 1.32.0 on CPU.
+
+For object detection, **AP@0.50** (average precision at a box intersection-over-
+union threshold of 0.50) is more informative than a single generic “accuracy”
+percentage. The chart reports AP@0.50 for each class and the four-class mean.
+
+![Bar chart of average precision at IoU 0.50 for the four target classes](assets/accuracy-open-images-v7.svg)
+
+| Class | Images with labels | Labeled boxes | AP@0.50 | AP@0.50:0.95 |
+| --- | ---: | ---: | ---: | ---: |
+| Book | 95 | 720 | 31.2% | 18.4% |
+| Bottle | 100 | 305 | 28.6% | 20.7% |
+| Mobile phone | 100 | 138 | 80.5% | 70.7% |
+| Watch | 29 | 31 | 59.1% | 47.9% |
+| **Mean** | **324 unique images** | **1,194** | **49.8% mAP** | **39.5% mAP** |
+
+The same validation run reported overall precision of 55.5% and recall of
+47.4%. Full metric values and evaluation settings are in
+[`assets/open-images-validation-metrics.json`](assets/open-images-validation-metrics.json).
+The watch result is based on only 31 labeled boxes, so it is especially
+uncertain. Treat all results as an initial subset measurement, not a guarantee
+of real-world performance or a broad independent benchmark. The model remains
+pretrained and was not fine-tuned on this subset.
 
 If the ONNX detector is unavailable, the app attempts to load ml5.js
 COCO-SSD as a fallback. The fallback covers only mobile phones, bottles, and
@@ -171,6 +204,10 @@ fine-tuned with it.
 ├── index.html                 # App markup and browser-library CDN references
 ├── style.css                  # Responsive interface styling
 ├── video.js                   # Camera, model loading, inference, and overlays
+├── assets/
+│   ├── ai-detection-pipeline.svg
+│   ├── accuracy-open-images-v7.svg
+│   └── open-images-validation-metrics.json
 ├── models/
 │   ├── model-config.json      # Class mapping and model metadata
 │   └── target-detector.onnx   # Browser-ready pretrained detector

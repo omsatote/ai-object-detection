@@ -51,7 +51,7 @@ def prepare_split(split, yolo_split, samples_per_class, refresh):
             )
 
             for sample in source.iter_samples():
-                labels = sample.get("detections")
+                labels = sample.get_field("ground_truth")
                 if labels is None:
                     continue
 

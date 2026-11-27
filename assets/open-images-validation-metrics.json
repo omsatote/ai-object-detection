@@ -1,0 +1,61 @@
+{
+  "model": "models/target-detector.onnx",
+  "dataset": "Open Images V7 validation split",
+  "sampling": {
+    "requestedImagesPerClass": 100,
+    "seed": 42,
+    "uniqueImagesEvaluated": 324,
+    "groundTruthBoxes": 1194
+  },
+  "evaluation": {
+    "imageSize": 640,
+    "nmsIouThreshold": 0.45,
+    "device": "CPU",
+    "ultralyticsVersion": "8.4.220",
+    "onnxRuntimeVersion": "1.32.0",
+    "precision": 0.554811,
+    "recall": 0.474307,
+    "map50": 0.498224,
+    "map50_95": 0.394574
+  },
+  "classes": [
+    {
+      "name": "Book",
+      "classId": 54,
+      "imagesWithBoxes": 95,
+      "groundTruthBoxes": 720,
+      "ap50": 0.311756,
+      "ap50_95": 0.184398
+    },
+    {
+      "name": "Bottle",
+      "classId": 57,
+      "imagesWithBoxes": 100,
+      "groundTruthBoxes": 305,
+      "ap50": 0.285774,
+      "ap50_95": 0.207169
+    },
+    {
+      "name": "Mobile phone",
+      "classId": 339,
+      "imagesWithBoxes": 100,
+      "groundTruthBoxes": 138,
+      "ap50": 0.804570,
+      "ap50_95": 0.707284
+    },
+    {
+      "name": "Watch",
+      "classId": 577,
+      "imagesWithBoxes": 29,
+      "groundTruthBoxes": 31,
+      "ap50": 0.590797,
+      "ap50_95": 0.479445
+    }
+  ],
+  "notes": [
+    "This is a small validation-subset result, not a general accuracy guarantee.",
+    "AP50 is average precision at an IoU threshold of 0.50; mAP50 is the mean across the four target classes.",
+    "mAP50-95 averages AP across IoU thresholds from 0.50 to 0.95.",
+    "The bundled model is pretrained and was not fine-tuned on this subset."
+  ]
+}
