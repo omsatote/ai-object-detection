@@ -1,1 +1,11 @@
-hs
+.venv/
+__pycache__/
+*.py[cod]
+/*.pt
+/*.onnx
+/data/open-images-targets/
+/runs/
+/models/*.onnx
+!/models/target-detector.onnx
+/models/*.pt
+/models/model-info.json

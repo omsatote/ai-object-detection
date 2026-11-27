@@ -1,0 +1,18 @@
+{
+  "ready": true,
+  "model": "target-detector.onnx",
+  "classes": [
+    "Mobile phone",
+    "Bottle",
+    "Book",
+    "Watch"
+  ],
+  "outputClassCount": 601,
+  "targetClassIds": [
+    339,
+    57,
+    54,
+    577
+  ],
+  "fineTuned": false
+}
